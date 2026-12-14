@@ -558,7 +558,7 @@ app.post("/check-login", loginLimiter, validateLogin, async (req, res) => {
     });
     });
   } catch (error) {
-    console.error("Login error:", error);
+    console.error("Login error");
     res.json({
       success: false,
       message: 'An error occurred during login'
@@ -687,7 +687,7 @@ app.get("/my-bookings", requireAuth, async (req, res) => {
 
     res.json(userBookings);
   } catch (error) {
-    console.error("Error fetching user bookings:", error);
+    console.error("Error fetching user bookings");
     res.status(500).json([]);
   }
 });
@@ -695,7 +695,7 @@ app.get("/my-bookings", requireAuth, async (req, res) => {
 app.get("/logout", (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      console.error("Error destroying session:", err);
+      console.error("Error destroying session");
     }
     res.clearCookie(COOKIE_NAME);
     res.redirect("/login");
@@ -904,7 +904,7 @@ app.post("/login-remotely", validateForgotPasswordEmail, handleValidationErrors,
 
 // A function to send booking confirmation e-mails to the customer as well as admin (Demo mode: suppressed real sending)
 async function sendConfirmationEmail(email, name, day, month, time, detail, address) {
-  console.log(`[DEMO MODE] Booking confirmation email suppressed for ${name} (${email}): ${detail} detail on ${month} ${day} at ${time}.`);
+  console.log("[DEMO MODE] Booking confirmation email suppressed.");
   return true;
 }
 
@@ -932,7 +932,7 @@ app.post("/send-confirmation-email", requireAuth, validateConfirmationEmail, han
 
 // Function to send a customer's inquiry (Demo mode: suppressed real sending)
 async function sendEmail(customerEmail, subject, text) {
-  console.log(`[DEMO MODE] Customer inquiry email suppressed from ${customerEmail}: Subject "${subject}"`);
+  console.log("[DEMO MODE] Customer inquiry email suppressed.");
   return true;
 }
 
